@@ -27,6 +27,8 @@ Run these via your shell tool. Always use `--json` for machine-readable output. 
 - `candor study results <id> [--show-preview] --json` — View results and rankings (item-based studies)
 - `candor study findings <id> [--show-preview] --json` — Get prioritized feedback (P0–P3, moderated studies)
 - `candor study approve <id> --json` — Approve and create draft on recruitment platform (human-in-the-loop gate)
+- `candor study approve <id> --recruit [--participants N] --dry-run --json` — Show the exact cost and balance for recruiting, without approving or charging
+- `candor study approve <id> --recruit [--participants N] --json` — Approve a share-link interview draft as a recruited study (no need to re-create it)
 - `candor study publish <id> --json` — Run health checks and begin recruiting (publishes the draft)
 - `candor study coverage <id> --json` — Adaptive coverage report (study-scoped studies)
 - `candor study demographics <id> --json` — View participant demographics (recruited studies)
@@ -106,7 +108,9 @@ The CLI infers `--task` and `--moderator` automatically:
 
 **Display mode (tab vs iframe):** URL studies default to **tab mode** — the website opens in a new browser tab and participants share their screen. This works with any site including those behind login, with strict CSP, or that block iframes. To embed the URL in an iframe instead, pass `--iframe`. Only use `--iframe` for simple public pages (marketing sites, landing pages) where you're confident the site allows iframe embedding.
 
-**When to add `--recruit`:** When the user wants external participants. Trigger words: "users", "participants", "testers", "people", "recruit", "find participants", "real users". For example, "get 3 users to rate these" means `--recruit --participants 3`. Only omit `--recruit` when the user explicitly says they want to share links themselves (e.g., "send to my team", "share with colleagues"). By default when a participant count is mentioned, assume `--recruit`.
+**When to add `--recruit`:** When the user wants external participants. Trigger words: "users", "participants", "testers", "people", "recruit", "find participants", "real users". For example, "get 3 users to rate these" means `--recruit --participants 3`. Only omit `--recruit` when the user explicitly says they want to share links themselves (e.g., "send to my team", "share with colleagues"). By default when a participant count is mentioned, assume `--recruit`. "Launch", "run the study with N participants" and "recruit through Candor" also mean `--recruit`.
+
+**Forgot `--recruit`?** A draft interview study (URL or topic) created without `--recruit` can still be recruited: run `candor study approve <id> --recruit` instead of creating it again. Add `--participants N` to change the number of sessions. Item studies can't switch at approval and must be created again with `--recruit`.
 
 **When to add `--moderator session`:** When the user wants an AI-moderated interview. Trigger words: "interview", "ask them", "opinion", "what they think", "talk to them", "conversation". For URL studies, `--moderator session` means the AI conducts a live interview while the participant browses. Combine with `--duration` if a time is mentioned (e.g., "3 minute interview" → `--duration 3`).
 
@@ -149,7 +153,7 @@ The CLI infers `--task` and `--moderator` automatically:
 
 4. **Create the study** — Run `candor study create` with the appropriate flags.
 
-5. **Show the plan and preview link** — Display stimulus type, task, participant count, estimated cost and time. Always include the preview link (`https://candor.sh/study/preview/<study-id>`) so the user can see what participants will experience. Then ask the user if they want to approve using AskUserQuestion (or equivalent interactive prompt).
+5. **Show the plan and preview link** — Display stimulus type, task, participant count, estimated cost and time. For an interview study you're about to recruit, run `candor study approve <id> --recruit --dry-run --json` first and show its `estimatedCostCents` and `balanceCents`. Nothing is charged. Always include the preview link (`https://candor.sh/study/preview/<study-id>`) so the user can see what participants will experience. Then ask the user if they want to approve using AskUserQuestion (or equivalent interactive prompt).
 
 6. **Wait for explicit approval** — Do NOT run `candor study approve` without the user saying "yes", "approve", "go ahead", or similar.
 
@@ -158,7 +162,7 @@ The CLI infers `--task` and `--moderator` automatically:
      - `"needsPaymentMethod": true` → Share the `billingUrl` from the response: "You need to add a payment method first. Open **{billingUrl}** to add a credit card, then let me know and I'll retry the approval."
      - `"Insufficient balance"` → Share the `topUpUrl` from the response: "Your balance is too low (have $X, need $Y). Open **{topUpUrl}** to add funds, then let me know and I'll retry."
      - Always use the URL from the JSON response — it deep-links to the right action. **Wait for the user to confirm** before re-running `candor study approve`.
-   - **Default (link) studies**: Returns shareable URL(s) immediately. Share them with your team via Slack, email, etc.
+   - **Default (link) studies**: Returns shareable URL(s) immediately. Share them with your team via Slack, email, etc. Candor does NOT recruit anyone for a link study. If the user expected Candor to find participants, stop before approving and use `candor study approve <id> --recruit` instead.
    - **Recruited studies** (`--recruit`): Creates a draft on the recruitment platform. After approving, **ask the user if they want to publish now**. If yes, run `candor study publish <id>` — it will automatically wait if the draft is still being created. If no (e.g., the user wants to inspect the draft first), stop and let them publish manually later.
 
 8. **Publish** (recruited studies only) — Run `candor study publish <id>` to go live. Only run this after the user confirms they want to publish.
@@ -255,7 +259,9 @@ Total cost = Platform cost × 1.4 (Candor fee)
 
 All task types default to **20 tasks per assignment**. Override with `--batch-size <n>` if the user requests a specific number of tasks per participant.
 
-Do NOT try to estimate cost yourself — always rely on the `Est. cost` returned by `candor study create --json`. The CLI computes it correctly accounting for media type, batching, and fees.
+Do NOT try to estimate cost yourself — always rely on the `Est. cost` returned by `candor study create --json`, or for interview studies `estimatedCostCents` from `candor study approve <id> --recruit --dry-run --json`. The CLI computes it correctly accounting for media type, batching, and fees.
+
+**Interview (URL/topic) studies:** cost = participants × reward per session × 1.428 (recruitment fee) × 1.4 (Candor fee). The reward scales with `--duration`. Use the dry run for the exact number.
 
 ### Checking Results
 
@@ -275,7 +281,7 @@ Preview sessions (from the preview link shown after `candor study create`) are h
 **Recruited studies** (`--recruit`) require a funded balance.
 
 - **First time**: `candor init` opens Stripe to add a card. New users get **$5 free credit**.
-- **Balance check**: Balance is shown during `candor init` and at `candor study create` (as `Est. cost`).
+- **Balance check**: Balance is shown during `candor init` and at `candor study create` (as `Est. cost`). `candor study approve <id> --recruit --dry-run` shows the exact charge next to the current balance, without approving.
 - **Charge timing**: Balance is debited when you run `candor study approve` — not at draft creation.
 - **Insufficient funds**: If balance is too low, the CLI returns a JSON error with a `topUpUrl` that deep-links to Stripe Checkout. Share this URL with the user — they pay, then you re-run the approve command.
 - **Auto-reload**: Users can configure auto-reload at https://candor.sh/billing — set a threshold and target, and the saved card is charged automatically.
@@ -358,9 +364,14 @@ or for topic-based:
 candor study create --goal "<goal>" --topic "<topic>" --interview .candor/studies/draft/INTERVIEW.md --json
 ```
 
-The server uses the interview guide to generate a tailored study script with Haiku. The guide shapes the sections, questions, and tasks — so a well-crafted guide produces a much better study than the default template.
+**The AI moderator follows the guide verbatim.** It asks the guide's questions word for word, in order, asks its follow-ups when their conditions apply, and doesn't add its own questions. Write every question exactly as you want it spoken.
 
-**Key:** The brainstorming happens locally using your model. The server only runs Haiku to convert the final guide into a structured script format.
+- **Opening:** Put the exact words for the moderator's first turn under an `## Opening` heading, for example "Hi, this is Mya. This interview is about hair and scalp care…". The moderator speaks them word for word, and if they name the moderator, it uses that name instead of "Candor". Without an opening, it greets briefly and asks the first question.
+- **Closing:** Put the closing words under `## Closing`. Placeholders like `[recap]` are filled in live.
+- **Moderator rules:** Pacing, priorities, what to skip when short on time, and phrases to avoid go under `## Moderator Notes`. The moderator follows them.
+- **Timing:** `--duration` sets the total session length. Section timings in the guide are treated as relative weights within that total.
+
+**Key:** The brainstorming happens locally using your model. The server only restructures the final guide; it does not rewrite questions.
 
 ## Important Rules
 

@@ -1,6 +1,6 @@
 {
   "name": "candor",
-  "version": "0.5.55",
+  "version": "0.5.60",
   "description": "Run AI-moderated user studies and human evaluations: create studies, recruit participants, and get prioritized findings.",
   "author": { "name": "Candor", "url": "https://candor.sh" },
   "homepage": "https://candor.sh",
