@@ -1,7 +1,7 @@
 {
   "name": "candor-sh",
   "description": "Official Candor plugins: AI-moderated user studies and human evaluations.",
-  "owner": { "name": "Candor", "url": "https://candor.sh" },
+  "owner": { "name": "Candor.sh", "url": "https://candor.sh" },
   "plugins": [
     { "name": "candor-sh", "source": "./", "description": "Run AI-moderated user studies and human evaluations from your coding agent." }
   ]
