@@ -2,10 +2,14 @@
   "name": "candor-sh",
   "displayName": "Candor.sh",
   "version": "0.5.62",
-  "description": "Run AI-moderated user studies and human evaluations: create studies, recruit participants, and get prioritized findings.",
+  "description": "Run AI-moderated voice interviews with real screened people to learn what users think — get themes, quotes, and prioritized findings in minutes.",
   "author": { "name": "Candor.sh", "url": "https://candor.sh" },
   "homepage": "https://candor.sh",
   "repository": "https://github.com/candor-sh/plugin",
+  "supportUrl": "https://candor.sh/contact",
+  "documentationUrl": "https://candor.sh/docs",
+  "privacyPolicyUrl": "https://candor.sh/privacy",
+  "termsOfServiceUrl": "https://candor.sh/terms",
   "icon": ".claude-plugin/icon.png",
-  "keywords": ["user-research", "user-testing", "usability", "evaluation", "candor"]
+  "keywords": ["user-interviews", "voice-interviews", "customer-discovery", "user-research", "user-feedback", "usability-testing", "candor"]
 }

@@ -1,18 +1,19 @@
 ---
 name: candor
-description: Run AI-moderated user studies, usability tests, and human evaluations with real participants via the Candor CLI (create, approve, publish, monitor, and read findings/results). Use when the user wants user feedback, user testing, participant recruiting, preference comparisons, or human ratings/labels.
+description: Run AI-moderated voice interviews with real screened people (never synthetic personas), plus usability tests and human evaluations, via the Candor CLI or MCP (create, approve, publish, monitor, and read themes, verbatim quotes, and prioritized findings). Use when the user wants to know what users think, talk to customers, run voice interviews, do customer discovery, validate an idea or concept, test a product or landing page, or run human evaluations and preference comparisons.
 ---
 
 # Candor — AI-Moderated User Studies & Human Evaluation
 
-Candor lets you create and manage studies directly from the terminal. By default, you get a shareable link to send to colleagues. Add `--recruit` to have Candor find external participants for you.
+Candor runs pay-as-you-go **AI-moderated voice interviews with real screened people** (never synthetic personas) — plus URL usability tests and structured item evaluations — delivering themes, verbatim quotes, and prioritized findings in minutes. Recruited interviews are pay-as-you-go (`~$3–6 / participant`), while share-link studies with your own users or team are free forever. Screened-out participants never count toward your completed interview quota, and any unused custom-screener reserve is refunded when the study closes. By default, `candor study create` returns a shareable link to send to your own users; add `--recruit` to have Candor recruit and screen real external participants for you.
 
-A study is a single primitive with orthogonal dimensions: **goal**, **stimulus** (items/url/topic), **task** (compare/rank/categorize/label/rate/score/scorecard/describe/transcribe/respond/review/use/share), **moderator** (none/session/study), **moderator output** (voice/text), **audience**, and **participants**.
+A study is a single primitive with orthogonal dimensions: **goal**, **stimulus** (topic/url/items), **task** (share/use/compare/rank/categorize/label/rate/score/scorecard/describe/transcribe/respond/review), **moderator** (session/study/none), **moderator output** (voice/text), **audience**, and **participants**.
 
 ## Setup
 
 Before running any `candor` command, check it is available with `candor --version`.
 
+- **Web/Mobile Chat or No-Shell Environments** (e.g., Claude.ai chat, ChatGPT web, Gemini web): Connect Candor's remote MCP server at `https://candor.sh/api/mcp` for native one-click use without a terminal; if neither MCP nor shell/network access is available, help the user design the study or `INTERVIEW.md` guide and output the exact `candor` CLI commands to run in their terminal.
 - **Not installed**: install it with `npm install -g @candor.sh/cli` (requires Node 20+). If global installs aren't possible, use `npx -y @candor.sh/cli` in place of `candor`.
 - **Not authenticated** (commands fail with an auth error, or `candor doctor` reports it): in an interactive local terminal, tell the user to run `candor init`. In non-interactive or remote environments (e.g. cloud agent sessions) where browser login isn't possible, ask the user to create an API key at https://candor.sh/dashboard/api-keys and provide it as the `CANDOR_API_KEY` environment variable (secret).
 
@@ -40,7 +41,32 @@ Run these via your shell tool. Always use `--json` for machine-readable output. 
 
 ## Study Types by Stimulus
 
-### Item-based studies (`--items`)
+### 1. Topic-based voice interviews (`--topic`)
+
+For customer discovery, concept validation, or open-ended voice interviews with real screened people about a topic, without a specific product URL.
+
+```
+candor study create --goal "coaching experience" --topic "health coaching" --json
+candor study create --goal "coaching experience" --topic "health coaching" --input-modes text --json
+candor study create --goal "coaching experience" --topic "health coaching" --recruit --audience "coaching app users" --json
+candor study create --goal "coaching experience" --topic "health coaching" --moderator session --moderator-output text --json
+```
+
+### 2. URL usability interviews (`--url`)
+
+For getting feedback on a web page or product flow. By default, the AI conducts a full voice interview while the participant browses (session + voice output). Add `--recruit` to bring in external participants from a recruitment platform; otherwise you get a shareable link. Add `--tab` when the site blocks iframe embedding or requires login — the URL opens in a new tab and participants share their screen instead. Pass `--moderator-output text` if you specifically want text-only monitoring without an AI voice.
+
+```
+candor study create --goal "feedback on our new landing page" --url https://example.com --json
+candor study create --goal "feedback on our new landing page" --url https://example.com --input-modes text --json
+candor study create --goal "test the onboarding flow" --url https://example.com --recruit --participants 10 --json
+candor study create --goal "test the onboarding flow" --url https://example.com --recruit --interview INTERVIEW.md --json
+candor study create --goal "test the login flow" --url https://app.example.com --recruit --participants 5 --json
+candor study create --goal "feedback on landing page" --url https://example.com --iframe --json
+candor study create --goal "feedback on landing page" --url https://example.com --moderator session --moderator-output text --json
+```
+
+### 3. Item-based evaluations (`--items`)
 
 For comparing, rating, categorizing, or getting open-ended responses on items (audio files, images, text, etc.). Returns a shareable link — anyone with the link can respond.
 
@@ -57,31 +83,6 @@ candor study create --goal "rate these outputs, let evaluators explain" --items 
 ```
 
 For item studies, adding `--moderator session` enables a **per-item follow-up button** under each task. After the participant answers, they can click "Follow up" to start a short voice (or text) conversation with the AI moderator scoped to that one item. The moderator opens with a task-aware probe ("You picked A over B — what tipped it?"), and the conversation completes after 2 substantive turns + 5s of speech (or 80 typed chars). Voice is the default; text is the fallback if mic is denied. Use `--moderator-output text` to force text-only chat.
-
-### URL-based studies (`--url`)
-
-For getting feedback on a web page. By default, the AI conducts a full voice interview while the participant browses (session + voice output). Add `--recruit` to bring in external participants from a recruitment platform; otherwise you get a shareable link. Add `--tab` when the site blocks iframe embedding or requires login — the URL opens in a new tab and participants share their screen instead. Pass `--moderator-output text` if you specifically want text-only monitoring without an AI voice.
-
-```
-candor study create --goal "feedback on our new landing page" --url https://example.com --json
-candor study create --goal "feedback on our new landing page" --url https://example.com --input-modes text --json
-candor study create --goal "test the onboarding flow" --url https://example.com --recruit --participants 10 --json
-candor study create --goal "test the onboarding flow" --url https://example.com --recruit --interview INTERVIEW.md --json
-candor study create --goal "test the login flow" --url https://app.example.com --recruit --participants 5 --json
-candor study create --goal "feedback on landing page" --url https://example.com --iframe --json
-candor study create --goal "feedback on landing page" --url https://example.com --moderator session --moderator-output text --json
-```
-
-### Topic-based studies (`--topic`)
-
-For interviews or discussions about a topic, without a specific product URL.
-
-```
-candor study create --goal "coaching experience" --topic "health coaching" --json
-candor study create --goal "coaching experience" --topic "health coaching" --input-modes text --json
-candor study create --goal "coaching experience" --topic "health coaching" --recruit --audience "coaching app users" --json
-candor study create --goal "coaching experience" --topic "health coaching" --moderator session --moderator-output text --json
-```
 
 ## Inference Rules
 

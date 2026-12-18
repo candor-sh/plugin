@@ -1,8 +1,8 @@
 {
   "name": "candor-sh",
-  "description": "Official Candor plugins: AI-moderated user studies and human evaluations.",
+  "description": "Official Candor plugins: AI-moderated voice interviews with real screened people to learn what users think.",
   "owner": { "name": "Candor.sh", "url": "https://candor.sh" },
   "plugins": [
-    { "name": "candor-sh", "source": "./", "description": "Run AI-moderated user studies and human evaluations from your coding agent." }
+    { "name": "candor-sh", "source": "./", "description": "Run AI-moderated voice interviews with real screened people from your AI app or coding agent — get themes, quotes, and prioritized findings in minutes." }
   ]
 }
