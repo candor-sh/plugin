@@ -3,15 +3,15 @@
   "name": "candor",
   "displayName": "Candor",
   "version": "0.5.62",
-  "description": "Run AI-moderated user studies and human evaluations with real participants, then get prioritized findings back in your agent.",
+  "description": "Run AI-moderated voice interviews with real screened people (never synthetic personas) to learn what users think — get themes, quotes, and prioritized findings back in your agent.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
-    "Run a user study on this product's onboarding flow with 5 users",
-    "Compare these two landing page designs with real people",
-    "Show the findings from my latest Candor study"
+    "Interview 5 target users by voice to learn what they think about this product idea",
+    "Run a voice usability test on this product's onboarding flow with 5 real users",
+    "Show the themes, quotes, and findings from my latest Candor study"
   ],
   "author": { "name": "Candor", "url": "https://candor.sh" },
   "homepage": "https://candor.sh",
   "repository": "https://github.com/candor-sh/plugin",
-  "keywords": ["user-research", "user-testing", "usability", "evaluation", "candor"]
+  "keywords": ["user-interviews", "voice-interviews", "customer-discovery", "user-research", "user-feedback", "usability-testing", "candor"]
 }

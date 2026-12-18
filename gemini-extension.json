@@ -1,7 +1,7 @@
 {
   "name": "candor",
   "version": "0.5.62",
-  "description": "Run AI-moderated user studies and human evaluations: create studies, recruit participants, and get prioritized findings.",
+  "description": "Run AI-moderated voice interviews with real screened people from Gemini — learn what users think and get themes, quotes, and prioritized findings in minutes.",
   "settings": [
     {
       "name": "Candor API Key",

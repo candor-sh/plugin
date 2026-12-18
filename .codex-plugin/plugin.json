@@ -1,24 +1,24 @@
 {
   "name": "candor",
   "version": "0.5.62",
-  "description": "Run AI-moderated user studies and human evaluations: create studies, recruit participants, and get prioritized findings.",
+  "description": "Run AI-moderated voice interviews with real screened people to learn what users think — get themes, quotes, and prioritized findings in minutes.",
   "author": { "name": "Candor", "url": "https://candor.sh" },
   "homepage": "https://candor.sh",
   "repository": "https://github.com/candor-sh/plugin",
-  "keywords": ["user-research", "user-testing", "usability", "evaluation", "candor"],
+  "keywords": ["user-interviews", "voice-interviews", "customer-discovery", "user-research", "user-feedback", "usability-testing", "candor"],
   "skills": "./skills/",
   "interface": {
     "displayName": "Candor",
-    "shortDescription": "AI-moderated user studies",
-    "longDescription": "Candor lets your agent run user studies and human evaluations with real participants. Describe what you want to learn; the agent drafts a study, shows the cost, waits for your approval, recruits participants or gives you shareable links, and returns prioritized findings or rankings. Requires the Candor CLI (installed on first use) and a Candor account. Needs a shell, so it works in Codex and ChatGPT desktop, not ChatGPT on the web.",
+    "shortDescription": "AI-moderated voice interviews with real people",
+    "longDescription": "Candor lets your agent run AI-moderated voice interviews, usability tests, and human evaluations with real screened people — never synthetic personas. Describe what you want to learn; the agent drafts a study, shows the pay-as-you-go cost (~$3–6/participant, or free forever with your own share link), waits for your approval, recruits screened humans, and returns themes, verbatim quotes, and prioritized findings in minutes. Uses the Candor CLI in Codex and ChatGPT desktop; in ChatGPT web, connect Candor's remote MCP server at https://candor.sh/api/mcp.",
     "developerName": "Candor",
     "category": "Developer Tools",
-    "capabilities": ["Create user studies", "Recruit participants", "Monitor study progress", "Read prioritized findings"],
+    "capabilities": ["Run voice interviews", "Recruit screened humans", "Monitor live sessions", "Read themes & findings"],
     "websiteURL": "https://candor.sh",
     "defaultPrompt": [
-      "Run a user study on this product's onboarding flow with 5 users",
-      "Compare these two landing page designs with real people",
-      "Show the findings from my latest Candor study"
+      "Interview 5 target users by voice to learn what they think about this product idea",
+      "Run a voice usability test on this product's onboarding flow with 5 real users",
+      "Show the themes, quotes, and findings from my latest Candor study"
     ],
     "composerIcon": "./assets/logo.png",
     "logo": "./assets/logo.png"
