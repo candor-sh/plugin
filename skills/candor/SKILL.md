@@ -20,7 +20,7 @@ Before running any `candor` command, check it is available with `candor --versio
 
 Run these via your shell tool. Always use `--json` for machine-readable output. Run any command with `--help` for full usage details (e.g. `candor study create --help`).
 
-- `candor study create --goal "<goal>" [--items|--url|--topic] [--input-modes <modes>] [--duration <minutes>] [--batch-size <n>] [options] --json` — Create a study
+- `candor study create --goal "<goal>" [--items|--url|--topic] [--recruit] [--audience "<criteria>"] [--participants <n>] [--input-modes <modes>] [--duration <minutes>] [--batch-size <n>] [options] --json` — Create a study
 - `candor study list [--archived] --json` — List all studies (or `candor study --json`). Archived studies hidden by default; use `--archived` to include them.
 - `candor study status <id> [--show-preview] --json` — Check progress
 - `candor study status <id> --live [--show-preview]` — Real-time terminal monitoring (do NOT combine with `--json`; use a long timeout, e.g. `timeout: 300000`)
@@ -109,6 +109,8 @@ The CLI infers `--task` and `--moderator` automatically:
 **Display mode (tab vs iframe):** URL studies default to **tab mode** — the website opens in a new browser tab and participants share their screen. This works with any site including those behind login, with strict CSP, or that block iframes. To embed the URL in an iframe instead, pass `--iframe`. Only use `--iframe` for simple public pages (marketing sites, landing pages) where you're confident the site allows iframe embedding.
 
 **When to add `--recruit`:** When the user wants external participants. Trigger words: "users", "participants", "testers", "people", "recruit", "find participants", "real users". For example, "get 3 users to rate these" means `--recruit --participants 3`. Only omit `--recruit` when the user explicitly says they want to share links themselves (e.g., "send to my team", "share with colleagues"). By default when a participant count is mentioned, assume `--recruit`. "Launch", "run the study with N participants" and "recruit through Candor" also mean `--recruit`.
+
+**Audience targeting (`--audience "<criteria>"`):** Pass natural-language targeting criteria alongside `--recruit` (e.g. `--audience "women aged 25-45 in the US with an active hair care routine"`). Candor automatically matches demographic criteria (age, sex, location, employment, etc.) to built-in recruitment filters AND generates neutral, non-leading pre-interview custom screening questions for behavioral or domain criteria (such as product usage, routines, or purchasing habits). When custom screening questions are generated, Candor factors the screen-out buffer into the estimated cost (the unused reserve is refunded when the study closes) and recruitment time estimates.
 
 **Forgot `--recruit`?** A draft interview study (URL or topic) created without `--recruit` can still be recruited: run `candor study approve <id> --recruit` instead of creating it again. Add `--participants N` to change the number of sessions. Item studies can't switch at approval and must be created again with `--recruit`.
 
@@ -245,6 +247,7 @@ When the user mentions files, use Bash tools to find them first:
 | "quick vote on which feature to build next" | `--goal "feature prioritization" --items "Feature A,Feature B,Feature C"` |
 | "get 1 person's opinion on this page, 3 min" | `--goal "what do users think this does" --url https://example.com --moderator session --duration 3 --recruit --participants 1` |
 | "interview users about coaching" | `--goal "coaching experience" --topic "health coaching" --recruit` |
+| "interview 5 women aged 25-45 in the US with an active hair care routine" | `--goal "understand hair care routines" --topic "hair care routines" --recruit --participants 5 --audience "women aged 25-45 in the US with an active hair care routine"` |
 
 ### Pricing
 

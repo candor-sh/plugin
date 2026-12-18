@@ -1,0 +1,14 @@
+{
+  "name": "candor",
+  "displayName": "Candor",
+  "version": "0.5.61",
+  "description": "Run AI-moderated user studies and human evaluations: create studies, recruit participants, and get prioritized findings.",
+  "author": { "name": "Candor", "url": "https://candor.sh" },
+  "homepage": "https://candor.sh",
+  "repository": "https://github.com/candor-sh/plugin",
+  "license": "MIT",
+  "keywords": ["user-research", "user-testing", "usability", "evaluation", "candor"],
+  "logo": "assets/logo.png",
+  "skills": "./skills/",
+  "rules": "./rules/"
+}

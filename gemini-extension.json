@@ -1,0 +1,13 @@
+{
+  "name": "candor",
+  "version": "0.5.61",
+  "description": "Run AI-moderated user studies and human evaluations: create studies, recruit participants, and get prioritized findings.",
+  "settings": [
+    {
+      "name": "Candor API Key",
+      "description": "Optional API key from https://candor.sh/dashboard/api-keys (or authenticate interactively via `candor init`).",
+      "envVar": "CANDOR_API_KEY",
+      "sensitive": true
+    }
+  ]
+}
