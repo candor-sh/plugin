@@ -110,7 +110,7 @@ The CLI infers `--task` and `--moderator` automatically:
 
 **When to add `--recruit`:** When the user wants external participants. Trigger words: "users", "participants", "testers", "people", "recruit", "find participants", "real users". For example, "get 3 users to rate these" means `--recruit --participants 3`. Only omit `--recruit` when the user explicitly says they want to share links themselves (e.g., "send to my team", "share with colleagues"). By default when a participant count is mentioned, assume `--recruit`. "Launch", "run the study with N participants" and "recruit through Candor" also mean `--recruit`.
 
-**Audience targeting (`--audience "<criteria>"`):** Pass natural-language targeting criteria alongside `--recruit` (e.g. `--audience "women aged 25-45 in the US with an active hair care routine"`). Candor automatically matches demographic criteria (age, sex, location, employment, etc.) to built-in recruitment filters AND generates neutral, non-leading pre-interview custom screening questions for behavioral or domain criteria (such as product usage, routines, or purchasing habits). When custom screening questions are generated, Candor factors the screen-out buffer into the estimated cost (the unused reserve is refunded when the study closes) and recruitment time estimates.
+**Audience targeting (`--audience "<criteria>"`):** Pass natural-language targeting criteria alongside `--recruit` (e.g. `--audience "home coffee drinkers aged 25-45 in the US who brew espresso or pour-over daily"`). Candor automatically matches demographic criteria (age, sex, location, employment, etc.) to built-in recruitment filters AND generates neutral, non-leading pre-interview custom screening questions for behavioral or domain criteria (such as product usage, routines, or purchasing habits). When custom screening questions are generated, Candor factors the screen-out buffer into the estimated cost (the unused reserve is refunded when the study closes) and recruitment time estimates.
 
 **Forgot `--recruit`?** A draft interview study (URL or topic) created without `--recruit` can still be recruited: run `candor study approve <id> --recruit` instead of creating it again. Add `--participants N` to change the number of sessions. Item studies can't switch at approval and must be created again with `--recruit`.
 
@@ -247,24 +247,15 @@ When the user mentions files, use Bash tools to find them first:
 | "quick vote on which feature to build next" | `--goal "feature prioritization" --items "Feature A,Feature B,Feature C"` |
 | "get 1 person's opinion on this page, 3 min" | `--goal "what do users think this does" --url https://example.com --moderator session --duration 3 --recruit --participants 1` |
 | "interview users about coaching" | `--goal "coaching experience" --topic "health coaching" --recruit` |
-| "interview 5 women aged 25-45 in the US with an active hair care routine" | `--goal "understand hair care routines" --topic "hair care routines" --recruit --participants 5 --audience "women aged 25-45 in the US with an active hair care routine"` |
+| "interview 5 home coffee drinkers aged 25-45 in the US who brew espresso or pour-over daily" | `--goal "understand home coffee routines" --topic "home coffee routines" --recruit --participants 5 --audience "home coffee drinkers aged 25-45 in the US who brew espresso or pour-over daily"` |
 
 ### Pricing
 
-Rewards are **auto-calculated** based on media type (text/image/audio/video), task type, and batch size — targeting $12/hr to ensure fast pickup. You do not need to set `--reward`. Use `--reward-multiplier` to pay more for faster pickup (e.g. `--reward-multiplier 1.5`).
+Link studies (without `--recruit`) are free. For recruited studies (`--recruit`), pricing is pay-per-participant and **auto-calculated** based on task type, media type, session duration (`--duration`), participant count, batch size, and any custom screening — you do not need to set `--reward`. Use `--reward-multiplier` (e.g. `--reward-multiplier 1.5`) if you want to incentivize faster pickup.
 
-**Cost formula:**
-```
-assignments = ceil(totalTasks / batchSize)
-Platform cost = assignments × participants × autoReward × 1.4 (platform fee)
-Total cost = Platform cost × 1.4 (Candor fee)
-```
+All item task types default to **20 tasks per assignment** (10 for scorecard). Override with `--batch-size <n>` if the user requests a specific number of tasks per participant.
 
-All task types default to **20 tasks per assignment**. Override with `--batch-size <n>` if the user requests a specific number of tasks per participant.
-
-Do NOT try to estimate cost yourself — always rely on the `Est. cost` returned by `candor study create --json`, or for interview studies `estimatedCostCents` from `candor study approve <id> --recruit --dry-run --json`. The CLI computes it correctly accounting for media type, batching, and fees.
-
-**Interview (URL/topic) studies:** cost = participants × reward per session × 1.428 (recruitment fee) × 1.4 (Candor fee). The reward scales with `--duration`. Use the dry run for the exact number.
+Do NOT try to estimate cost yourself — always rely on the `Est. cost` returned by `candor study create --json`, or for interview studies `estimatedCostCents` from `candor study approve <id> --recruit --dry-run --json`. The CLI returns the exact all-in price before anything is charged.
 
 ### Checking Results
 
@@ -369,7 +360,7 @@ candor study create --goal "<goal>" --topic "<topic>" --interview .candor/studie
 
 **The AI moderator follows the guide verbatim.** It asks the guide's questions word for word, in order, asks its follow-ups when their conditions apply, and doesn't add its own questions. Write every question exactly as you want it spoken.
 
-- **Opening:** Put the exact words for the moderator's first turn under an `## Opening` heading, for example "Hi, this is Mya. This interview is about hair and scalp care…". The moderator speaks them word for word, and if they name the moderator, it uses that name instead of "Candor". Without an opening, it greets briefly and asks the first question.
+- **Opening:** Put the exact words for the moderator's first turn under an `## Opening` heading, for example "Hi, this is Alex. This interview is about your morning coffee routine…". The moderator speaks them word for word, and if they name the moderator, it uses that name instead of "Candor". Without an opening, it greets briefly and asks the first question.
 - **Closing:** Put the closing words under `## Closing`. Placeholders like `[recap]` are filled in live.
 - **Moderator rules:** Pacing, priorities, what to skip when short on time, and phrases to avoid go under `## Moderator Notes`. The moderator follows them.
 - **Timing:** `--duration` sets the total session length. Section timings in the guide are treated as relative weights within that total.
