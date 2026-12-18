@@ -30,7 +30,31 @@ codex plugin add candor@candor-sh
 agy plugin install https://github.com/candor-sh/plugin
 ```
 
-Or let the Candor installer do it: `curl -fsSL https://candor.sh | bash`
+**Gemini CLI**
+
+```
+gemini extensions install https://github.com/candor-sh/plugin
+```
+
+**Cursor**
+
+Install **Candor** from the Cursor plugin marketplace, or add the skill via CLI:
+
+```
+npx skills add candor-sh/plugin
+```
+
+**Any Agent Skills-compatible agent**
+
+```
+npx skills add candor-sh/plugin
+```
+
+Or let the Candor installer set up the CLI and plugins for you:
+
+```
+curl -fsSL "https://candor.sh?ref=github-plugin" | bash
+```
 
 ## Setup
 
