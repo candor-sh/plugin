@@ -14,7 +14,7 @@ devin plugins install candor-sh/plugin -y
 
 ```
 claude plugin marketplace add candor-sh/plugin
-claude plugin install candor@candor-sh
+claude plugin install candor-sh@candor-sh
 ```
 
 **Codex / ChatGPT desktop**
@@ -50,11 +50,14 @@ npx skills add candor-sh/plugin
 npx skills add candor-sh/plugin
 ```
 
-Or let the Candor installer set up the CLI and plugins for you:
+Or install the Candor CLI directly and run the interactive setup:
 
 ```
-curl -fsSL "https://candor.sh?ref=github-plugin" | bash
+npm install -g @candor.sh/cli
+candor init
 ```
+
+See the full installation guide at https://candor.sh/docs.
 
 ## Setup
 
