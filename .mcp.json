@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "candor": {
+      "type": "http",
+      "url": "https://candor.sh/api/mcp"
+    }
+  }
+}
